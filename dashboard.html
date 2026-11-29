@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | COASTWATCH</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="brand">
+
+                <img
+                    src="images/coastwatch-logo.png"
+                    alt="COASTWATCH Logo"
+                    class="coastwatch-logo"
+                >
+
+            </a>
+
+            <nav>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="report.html">
+                    Report
+                </a>
+
+                <a href="map.html">
+                    Coastal Map
+                </a>
+
+                <a href="reports.html">
+                    Reports
+                </a>
+
+                <a href="dashboard.html" class="active">
+                    Dashboard
+                </a>
+
+            </nav>
+
+            <a
+                href="report.html"
+                class="nav-button"
+            >
+                Report a Problem
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD HERO -->
+
+    <section class="dashboard-hero">
+
+        <div class="dashboard-hero-content">
+
+            <p class="hero-label">
+                COASTAL ENVIRONMENTAL MONITORING
+            </p>
+
+            <h1>
+                COASTWATCH
+                <span>Dashboard</span>
+            </h1>
+
+            <p>
+                Monitor community reports and understand
+                the environmental problems being observed
+                along our coastal communities.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <main class="dashboard-main">
+
+        <!-- STATISTICS -->
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-icon">
+                    📊
+                </div>
+
+                <div>
+
+                    <span
+                        id="totalReports"
+                        class="dashboard-number"
+                    >
+                        0
+                    </span>
+
+                    <p>
+                        Total Reports
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-icon danger">
+                    🚨
+                </div>
+
+                <div>
+
+                    <span
+                        id="activeReports"
+                        class="dashboard-number"
+                    >
+                        0
+                    </span>
+
+                    <p>
+                        Active Reports
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-icon success">
+                    🌱
+                </div>
+
+                <div>
+
+                    <span
+                        id="resolvedReports"
+                        class="dashboard-number"
+                    >
+                        0
+                    </span>
+
+                    <p>
+                        Resolved Reports
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat">
+
+                <div class="dashboard-stat-icon location">
+                    📍
+                </div>
+
+                <div>
+
+                    <span
+                        id="locationReports"
+                        class="dashboard-number"
+                    >
+                        0
+                    </span>
+
+                    <p>
+                        Locations Monitored
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORT OVERVIEW -->
+
+        <section class="dashboard-grid">
+
+            <!-- PROBLEM TYPES -->
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-card-header">
+
+                    <div>
+
+                        <p class="section-label">
+                            REPORT OVERVIEW
+                        </p>
+
+                        <h2>
+                            Environmental
+                            <span>Problems</span>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="problem-bars">
+
+                    <div class="problem-bar-item">
+
+                        <div class="problem-bar-top">
+
+                            <span>
+                                🗑️ Plastic Pollution
+                            </span>
+
+                            <strong id="plasticCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="bar">
+                            <div
+                                id="plasticBar"
+                                class="bar-fill"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="problem-bar-item">
+
+                        <div class="problem-bar-top">
+
+                            <span>
+                                🚯 Illegal Dumping
+                            </span>
+
+                            <strong id="dumpingCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="bar">
+                            <div
+                                id="dumpingBar"
+                                class="bar-fill"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="problem-bar-item">
+
+                        <div class="problem-bar-top">
+
+                            <span>
+                                🌱 Mangrove Damage
+                            </span>
+
+                            <strong id="mangroveCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="bar">
+                            <div
+                                id="mangroveBar"
+                                class="bar-fill"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="problem-bar-item">
+
+                        <div class="problem-bar-top">
+
+                            <span>
+                                🌊 Coastal Erosion
+                            </span>
+
+                            <strong id="erosionCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="bar">
+                            <div
+                                id="erosionBar"
+                                class="bar-fill"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="problem-bar-item">
+
+                        <div class="problem-bar-top">
+
+                            <span>
+                                💧 Water Condition
+                            </span>
+
+                            <strong id="waterCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="bar">
+                            <div
+                                id="waterBar"
+                                class="bar-fill"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="dashboard-card">
+
+                <p class="section-label">
+                    MONITORING STATUS
+                </p>
+
+                <h2>
+                    Report
+                    <span>Status</span>
+                </h2>
+
+
+                <div class="status-overview">
+
+                    <div class="status-row">
+
+                        <div>
+
+                            <span class="status-circle reported"></span>
+
+                            Reported
+
+                        </div>
+
+                        <strong id="reportedStatus">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="status-row">
+
+                        <div>
+
+                            <span class="status-circle review"></span>
+
+                            Under Review
+
+                        </div>
+
+                        <strong id="reviewStatus">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="status-row">
+
+                        <div>
+
+                            <span class="status-circle resolved"></span>
+
+                            Resolved
+
+                        </div>
+
+                        <strong id="resolvedStatus">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="monitoring-message">
+
+                    <div class="monitoring-icon">
+                        🌊
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Community Monitoring Active
+                        </strong>
+
+                        <p>
+                            COASTWATCH is collecting community
+                            observations to help monitor coastal
+                            environmental conditions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT REPORTS -->
+
+        <section class="recent-reports">
+
+            <div class="recent-heading">
+
+                <div>
+
+                    <p class="section-label">
+                        COMMUNITY ACTIVITY
+                    </p>
+
+                    <h2>
+                        Recent
+                        <span>Reports</span>
+                    </h2>
+
+                </div>
+
+
+                <a
+                    href="reports.html"
+                    class="view-all-button"
+                >
+                    View All Reports →
+                </a>
+
+            </div>
+
+
+            <div
+                id="dashboardReports"
+                class="dashboard-reports"
+            >
+
+                <!-- Reports appear here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD CTA -->
+
+        <section class="dashboard-cta">
+
+            <div>
+
+                <p class="section-label">
+                    HELP PROTECT OUR COAST
+                </p>
+
+                <h2>
+                    See Something?
+                    <span>Report It.</span>
+                </h2>
+
+                <p>
+                    Community observations can help identify
+                    environmental problems and support coastal
+                    protection efforts.
+                </p>
+
+            </div>
+
+
+            <a
+                href="report.html"
+                class="primary-button"
+            >
+                📍 Submit a Report
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3>
+                    COASTWATCH
+                </h3>
+
+                <p>
+                    Community-powered coastal monitoring.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p>
+                    Discover • Report • Monitor • Protect
+                </p>
+
+                <p class="copyright">
+                    © 2026 COASTWATCH. Prototype Project.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

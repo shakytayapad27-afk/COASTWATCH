@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report a Problem | COASTWATCH</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="nav-container">
+<a href="index.html" class="brand">
+    <img
+        src="images/coastwatch-logo.png"
+        alt="COASTWATCH Logo"
+        class="coastwatch-logo"
+    >
+</a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="report.html" class="active">Report</a>
+                <a href="map.html">Coastal Map</a>
+                <a href="reports.html">Reports</a>
+                <a href="dashboard.html">Dashboard</a>
+            </nav>
+
+            <a href="report.html" class="nav-button">
+                Report a Problem
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- REPORT HERO -->
+    <section class="report-hero">
+
+        <div class="report-hero-content">
+
+            <p class="hero-label">COMMUNITY REPORTING</p>
+
+            <h1>
+                Report a Coastal
+                <span>Problem</span>
+            </h1>
+
+            <p>
+                Help us monitor our coastlines by reporting
+                environmental problems in your community.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- REPORT FORM -->
+    <section class="report-section">
+
+        <div class="report-container">
+
+            <div class="report-heading">
+
+                <p class="section-label">SUBMIT A REPORT</p>
+
+                <h2>
+                    What did you
+                    <span>observe?</span>
+                </h2>
+
+                <p>
+                    Provide the details below so the problem can
+                    be properly recorded and monitored.
+                </p>
+
+            </div>
+
+
+            <form id="reportForm">
+
+                <!-- REPORTER NAME -->
+                <div class="form-group">
+
+                    <label for="reporterName">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reporterName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PROBLEM TYPE -->
+                <div class="form-group">
+
+                    <label for="problemType">
+                        Problem Type
+                    </label>
+
+                    <select id="problemType" required>
+
+                        <option value="">
+                            Select a problem
+                        </option>
+
+                        <option value="Plastic Pollution">
+                            Plastic Pollution
+                        </option>
+
+                        <option value="Illegal Dumping">
+                            Illegal Dumping
+                        </option>
+
+                        <option value="Mangrove Damage">
+                            Mangrove Damage
+                        </option>
+
+                        <option value="Coastal Erosion">
+                            Coastal Erosion
+                        </option>
+
+                        <option value="Water Condition">
+                            Water Condition Change
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+<!-- LOCATION -->
+<div class="form-group">
+
+    <label for="location">
+        📍 Location
+    </label>
+
+    <div class="location-input-row">
+
+        <input
+            type="text"
+            id="location"
+            placeholder="Enter the coastal area"
+            required
+        >
+
+        <button
+            type="button"
+            id="getLocationButton"
+            class="location-button"
+        >
+            📍 Use My Location
+        </button>
+
+    </div>
+
+    <p id="locationStatus" class="location-status">
+        Your location will be used to place your report on the map.
+    </p>
+
+    <input type="hidden" id="latitude">
+    <input type="hidden" id="longitude">
+
+</div>
+
+    <!-- Hidden GPS coordinates -->
+    <input
+        type="hidden"
+        id="latitude"
+    >
+
+    <input
+        type="hidden"
+        id="longitude"
+    >
+
+</div>
+
+                <!-- PHOTO -->
+                <div class="form-group">
+
+                    <label for="photo">
+                        Upload Photo
+                    </label>
+
+                    <div class="upload-box">
+
+                        <div class="upload-icon">
+                            📸
+                        </div>
+
+                        <p>
+                            Add a photo of the coastal problem
+                        </p>
+
+                        <input
+                            type="file"
+                            id="photo"
+                            accept="image/*"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="6"
+                        placeholder="Describe what you observed..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+                <button
+                    type="submit"
+                    class="submit-button"
+                >
+                    📍 Submit Coastal Report
+                </button>
+
+            </form>
+
+
+            <!-- SUCCESS MESSAGE -->
+            <div
+                id="successMessage"
+                class="success-message"
+                style="display: none;"
+            >
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+                <h3>
+                    Report Submitted!
+                </h3>
+
+                <p>
+                    Thank you for helping COASTWATCH monitor
+                    and protect our coastal communities.
+                </p>
+
+                <a href="reports.html">
+                    View Reports →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h3>COASTWATCH</h3>
+
+                <p>
+                    Community-powered coastal monitoring.
+                </p>
+            </div>
+
+            <div>
+
+                <p>
+                    Discover • Report • Monitor • Protect
+                </p>
+
+                <p class="copyright">
+                    © 2026 COASTWATCH. Prototype Project.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

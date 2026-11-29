@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coastal Map | COASTWATCH</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Leaflet Map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="brand">
+    <img
+        src="images/coastwatch-logo.png"
+        alt="COASTWATCH Logo"
+        class="coastwatch-logo"
+    >
+</a>
+
+
+            <nav>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="report.html">
+                    Report
+                </a>
+
+                <a href="map.html" class="active">
+                    Coastal Map
+                </a>
+
+                <a href="reports.html">
+                    Reports
+                </a>
+
+                <a href="dashboard.html">
+                    Dashboard
+                </a>
+
+            </nav>
+
+
+            <a
+                href="report.html"
+                class="nav-button"
+            >
+                Report a Problem
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAP HERO -->
+
+    <section class="map-hero">
+
+        <div class="map-hero-content">
+
+            <p class="hero-label">
+                COASTAL MONITORING MAP
+            </p>
+
+            <h1>
+                Watch Over Our
+                <span>Coast</span>
+            </h1>
+
+            <p>
+                Explore reported coastal environmental problems
+                and help communities understand what is happening
+                along our coastlines.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAP SECTION -->
+
+    <section class="map-section">
+
+        <div class="map-heading">
+
+            <div>
+
+                <p class="section-label">
+                    LIVE MONITORING
+                </p>
+
+                <h2>
+                    Coastal
+                    <span>Problem Map</span>
+                </h2>
+
+            </div>
+
+
+           
+<div class="map-info">
+
+    <div class="map-info-item">
+        <span class="legend-dot" style="background:#E53935;"></span>
+        Reported
+    </div>
+
+    <div class="map-info-item">
+        <span class="legend-dot" style="background:#F59E0B;"></span>
+        Under Review
+    </div>
+
+    <div class="map-info-item">
+        <span class="legend-dot" style="background:#16A34A;"></span>
+        Resolved
+    </div>
+
+</div>
+</div>
+
+
+
+        <!-- MAP -->
+
+        <div class="map-wrapper">
+
+            <div id="coastalMap"></div>
+
+            <div class="map-overlay">
+
+                <div class="overlay-icon">
+                    🌊
+                </div>
+
+                <div>
+
+                    <strong>
+                        COASTWATCH MAP
+                    </strong>
+
+                    <p>
+                        Community environmental reports
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAP BOTTOM INFO -->
+
+        <div class="map-bottom-grid">
+
+            <div class="map-stat-card">
+
+                <div class="map-stat-icon">
+                    📍
+                </div>
+
+                <div>
+
+                    <span id="mapReportCount">
+                        0
+                    </span>
+
+                    <p>
+                        Reported Problems
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="map-stat-card">
+
+                <div class="map-stat-icon">
+                    🌱
+                </div>
+
+                <div>
+
+                    <span>
+                        Community
+                    </span>
+
+                    <p>
+                        Monitoring Active
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="map-stat-card">
+
+                <div class="map-stat-icon">
+                    🛡️
+                </div>
+
+                <div>
+
+                    <span>
+                        COASTWATCH
+                    </span>
+
+                    <p>
+                        Protecting Our Coast
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="map-cta">
+
+        <div>
+
+            <p class="section-label">
+                SEE A PROBLEM?
+            </p>
+
+            <h2>
+                Your Observation
+                <span>Can Help.</span>
+            </h2>
+
+            <p>
+                Report plastic pollution, illegal dumping,
+                mangrove damage, coastal erosion, or changes
+                in water conditions.
+            </p>
+
+        </div>
+
+
+        <a
+            href="report.html"
+            class="primary-button"
+        >
+            📍 Report a Coastal Problem
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3>
+                    COASTWATCH
+                </h3>
+
+                <p>
+                    Community-powered coastal monitoring.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p>
+                    Discover • Report • Monitor • Protect
+                </p>
+
+                <p class="copyright">
+                    © 2026 COASTWATCH. Prototype Project.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Leaflet JS -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+
+    <!-- COASTWATCH JS -->
+
+    <script src="js/app.js"></script>
+
+
+    <!-- MAP SCRIPT -->
+
+    <script>
+
+        // =========================================
+        // COASTWATCH MAP
+        // =========================================
+
+        const map = L.map("coastalMap").setView(
+            [8.6333, 125.5167],
+            10
+        );
+
+
+        // OpenStreetMap
+
+      
+
+// ESRI WORLD STREET MAP
+L.tileLayer(
+    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+        attribution: "Sources: Esri, HERE, Garmin, USGS, and other contributors",
+        maxZoom: 19
+    }
+).addTo(map);
+
+
+        // =========================================
+        // GET SAVED REPORTS
+        // =========================================
+
+        const reports =
+            JSON.parse(
+                localStorage.getItem("coastwatchReports")
+            ) || [];
+
+
+        // Update count
+
+
+        // =========================================
+        // DEFAULT COASTAL MARKERS
+        // =========================================
+
+        const coastalLocations = [
+
+            {
+                name: "Lianga Coastal Area",
+                lat: 8.6333,
+                lng: 125.5167
+            },
+
+            {
+                name: "San Agustin Coastal Area",
+                lat: 8.7320,
+                lng: 125.9780
+            },
+
+            {
+                name: "Marihatag Coastal Area",
+                lat: 8.7960,
+                lng: 125.6510
+            }
+
+        ];
+
+
+        // =========================================
+        // ADD MARKERS
+        // =========================================
+
+        coastalLocations.forEach(function (place) {
+
+            const marker =
+                L.marker([
+                    place.lat,
+                    place.lng
+                ]).addTo(map);
+
+
+            marker.bindPopup(`
+
+                <div style="
+                    min-width: 190px;
+                    font-family: Arial, sans-serif;
+                ">
+
+                    <strong style="
+                        color: #126b78;
+                        font-size: 16px;
+                    ">
+                        📍 ${place.name}
+                    </strong>
+
+                    <p style="
+                        margin: 8px 0;
+                        color: #666;
+                    ">
+                        COASTWATCH monitoring area
+                    </p>
+
+                    <small>
+                        Community coastal monitoring
+                    </small>
+
+                </div>
+
+            `);
+
+        });
+
+
+       
+// =========================================
+// REPORT MARKERS WITH STATUS COLORS
+// =========================================
+
+let validGpsReports = 0;
+
+reports.forEach(function (report) {
+
+    const lat = parseFloat(report.latitude);
+    const lng = parseFloat(report.longitude);
+
+    // Skip reports without valid GPS
+    if (
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lng) ||
+        lat < -90 || lat > 90 ||
+        lng < -180 || lng > 180
+    ) {
+        return;
+    }
+
+    validGpsReports++;
+
+    // Determine marker color
+    let markerColor = "#E53935";
+
+    if (report.status === "Under Review") {
+        markerColor = "#F59E0B";
+    }
+
+    if (report.status === "Resolved") {
+        markerColor = "#16A34A";
+    }
+
+    // Create colored marker
+    const marker = L.circleMarker(
+        [lat, lng],
+        {
+            radius: 9,
+            color: markerColor,
+            fillColor: markerColor,
+            fillOpacity: 0.85,
+            weight: 2
+        }
+    ).addTo(map);
+
+    // Display report information
+    marker.bindPopup(`
+        <div style="min-width:220px; font-family:Arial,sans-serif;">
+
+            <strong style="color:${markerColor}; font-size:17px;">
+                ${report.problemType || "Coastal Problem"}
+            </strong>
+
+            <hr>
+
+            <p>
+                <strong>Location:</strong><br>
+                ${report.location || "Location not provided"}
+            </p>
+
+            <p>
+                <strong>Reported by:</strong><br>
+                ${report.reporterName || "Anonymous"}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                ${report.status || "Reported"}
+            </p>
+
+            <p>
+                ${report.description || "No description provided."}
+            </p>
+
+            <small>
+                GPS: ${lat.toFixed(6)}, ${lng.toFixed(6)}
+            </small>
+
+            <br><br>
+
+            <small>
+                Date: ${report.date || "Not available"}
+            </small>
+
+        </div>
+    `);
+
+});
+
+// Count reports with valid GPS coordinates
+const mapReportCount =
+    document.getElementById("mapReportCount");
+
+if (mapReportCount) {
+    mapReportCount.textContent = validGpsReports;
+}
+</script>
+</body>
+</html>
